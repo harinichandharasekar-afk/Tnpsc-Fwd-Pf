@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Aria Devine — Fashion Designer Portfolio</title>
+
+  <meta name="description" content="Portfolio website for a fashion designer: collections, runway shows, lookbook, services, press and contact." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root{
+
+      --bg:#0f0f10;           /* charcoal */
+
+      --panel:#151518;        /* deep gray */
+
+      --text:#e8e8ea;         /* off-white */
+
+      --muted:#a9a9b2;        /* soft gray */
+
+      --brand:#f2c98a;        /* champagne gold */
+
+      --accent:#9ad2c7;       /* mint */
+
+      --error:#ff6b6b;
+
+      --radius:18px;
+
+      --shadow:0 10px 35px rgba(0,0,0,.35);
+
+    }
+
+    *{box-sizing:border-box}
+
+    html,body{margin:0}
+
+    body{
+
+      font-family: Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+
+      color:var(--text);
+
+      background:linear-gradient(180deg,#0d0d0f 0%, #121215 60%, #0d0d0f 100%);
+
+      line-height:1.6;
+
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    img{max-width:100%;display:block;border-radius:14px}
+
+    .container{max-width:1150px;margin:0 auto;padding:0 20px}
+
+    /* Header */
+
+    header{
+
+      position:sticky;top:0;z-index:50;
+
+      background:rgba(15,15,16,.7);backdrop-filter:blur(10px);
+
+      border-bottom:1px solid rgba(255,255,255,.06);
+
+    }
+
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+
+    .brand{display:flex;align-items:baseline;gap:10px}
+
+    .brand .logo{
+
+      width:38px;height:38px;border-radius:50%;
+
+      background: radial-gradient(120px 60px at 30% 30%, var(--brand), #7d6541);
+
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), var(--shadow);
+
+    }
+
+    .brand h1{font-family:"Playfair Display",serif;font-size:22px;letter-spacing:.4px;margin:0}
+
+    nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+
+    nav a{opacity:.86}
+
+    nav a:hover{opacity:1}
+
+    .cta{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:var(--brand);color:#111;font-weight:600}
+
+    .menu-btn{display:none}
+
+    /* Hero */
+
+    .hero{padding:80px 0 40px;border-bottom:1px solid rgba(255,255,255,.06)}
+
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+
+    .kicker{color:var(--brand);letter-spacing:.3em;font-size:12px;text-transform:uppercase}
+
+    .title{font-family:"Playfair Display",serif;font-size:56px;line-height:1.05;margin:10px 0 12px}
+
+    .subtitle{color:var(--muted);max-width:60ch}
+
+    .hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+
+    .card{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);font-size:12px;opacity:.9}
+
+    /* Sections */
+
+    section{padding:64px 0}
+
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+
+    .section-title h2{font-family:"Playfair Display",serif;font-size:32px;margin:0}
+
+    .section-title p{color:var(--muted);margin:0}
+
+    /* Portfolio Grid */
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+    .tile{position:relative;overflow:hidden;border-radius:16px;background:#1b1b1e;border:1px solid rgba(255,255,255,.07)}
+
+    .tile .meta{position:absolute;inset:auto 0 0 0;padding:14px 14px 16px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));}
+
+    .chip{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);font-size:12px}
+
+    /* Lookbook Carousel (simple) */
+
+    .lookbook{display:flex;gap:14px;overflow:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+
+    .look{min-width:280px;scroll-snap-align:start}
+
+    /* Info list */
+
+    .list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+    .list .card h3{margin:0 0 6px;font-size:18px}
+
+    .list .card p{margin:0;color:var(--muted)}
+
+    /* Contact */
+
+    form{display:grid;gap:14px}
+
+    input, textarea, select{
+
+      width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#111113;color:var(--text)
+
+    }
+
+    button{cursor:pointer}
+
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:var(--brand);color:#111;font-weight:700;border:0}
+
+    .btn.alt{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.18)}
+
+    footer{padding:34px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted)}
+
+    /* Responsive */
+
+    @media (max-width: 1000px){ .grid{grid-template-columns:repeat(2,1fr)} .list{grid-template-columns:repeat(2,1fr)} .hero-grid{grid-template-columns:1fr} }
+
+    @media (max-width: 640px){ .grid{grid-template-columns:1fr} .list{grid-template-columns:1fr} .title{font-size:40px} nav ul{display:none} .menu-btn{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:transparent;color:var(--text)} }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Header -->
+
+  <header>
+
+    <div class="container nav">
+
+      <div class="brand">
+
+        <div class="logo" aria-hidden="true"></div>
+
+        <h1>Aria Devine</h1>
+
+      </div>
+
+      <nav aria-label="Primary">
+
+        <ul>
+
+          <li><a href="#collections">Collections</a></li>
+
+          <li><a href="#lookbook">Lookbook</a></li>
+
+          <li><a href="#about">About</a></li>
+
+          <li><a href="#services">Services</a></li>
+
+          <li><a href="#press">Press</a></li>
+
+          <li><a href="#contact" class="cta">Book a Consultation</a></li>
+
+        </ul>
+
+      </nav>
+
+      <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('nav ul').style.display = (document.querySelector('nav ul').style.display==='flex'?'none':'flex')">☰ Menu</button>
+
+    </div>
+
+  </header>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="container hero-grid">
+
+      <div>
+
+        <div class="kicker">Fashion Designer • Couture & Ready-to-Wear</div>
+
+        <h2 class="title">Crafting wearable stories with timeless silhouettes.</h2>
+
+        <p class="subtitle">I design collections that blend architectural lines with fluid drape — sustainable materials, meticulous tailoring, and pieces that move with you.</p>
+
+        <div class="hero-cards">
+
+          <div class="card">
+
+            <span class="tag">Latest Drop</span>
+
+            <h3>SS25 — "Seafoam & Steel"</h3>
+
+            <p class="subtitle">A coastal palette in recycled silk, matte satin and brushed metal accents.</p>
+
+          </div>
+
+          <div class="card">
+
+            <span class="tag">Runway</span>
+
+            <h3>Chennai Fashion Week</h3>
+
+            <p class="subtitle">Showcase: 12 signature looks + adaptive garments capsule.</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <!-- Replace placeholders with your images -->
+
+        <div class="grid">
+
+          <div class="tile" style="grid-column: span 2;">
+
+            <img alt="Editorial shot of a flowing gown" src="https://images.unsplash.com/photo-1520974749738-5cbf33f0cd7e?q=80&w=1200&auto=format&fit=crop"/>
+
+            <div class="meta">
+
+              <span class="chip">Couture</span>
+
+            </div>
+
+          </div>
+
+          <div class="tile">
+
+            <img alt="Tailoring detail close-up" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=800&auto=format&fit=crop"/>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Collections -->
+
+  <section id="collections">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Collections</h2>
+
+        <p>Curated highlights — click any tile to view the full look sheet.</p>
+
+      </div>
+
+      <div class="grid">
+
+        <a class="tile" href="#" aria-label="Open SS25 collection">
+
+          <img alt="SS25 Collection" src="https://images.unsplash.com/photo-1542060748-10c28b62716e?q=80&w=1200&auto=format&fit=crop"/>
+
+          <div class="meta">
+
+            <div class="chip">SS25 • Seafoam & Steel</div>
+
+          </div>
+
+        </a>
+
+        <a class="tile" href="#" aria-label="Open AW24 collection">
+
+          <img alt="AW24 Collection" src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?q=80&w=1200&auto=format&fit=crop"/>
+
+          <div class="meta"><div class="chip">AW24 • Nocturne</div></div>
+
+        </a>
+
+        <a class="tile" href="#" aria-label="Open Resort Capsule">
+
+          <img alt="Resort Capsule" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop"/>
+
+          <div class="meta"><div class="chip">Resort • Drift</div></div>
+
+        </a>
+
+        <a class="tile" href="#" aria-label="Open Bridal Atelier">
+
+          <img alt="Bridal Atelier" src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop"/>
+
+          <div class="meta"><div class="chip">Bridal Atelier</div></div>
+
+        </a>
+
+        <a class="tile" href="#" aria-label="Open Menswear Capsule">
+
+          <img alt="Menswear Capsule" src="https://images.unsplash.com/photo-1516826957135-700dedea698c?q=80&w=1200&auto=format&fit=crop"/>
+
+          <div class="meta"><div class="chip">Menswear • Lines</div></div>
+
+        </a>
+
+        <a class="tile" href="#" aria-label="Open Accessories Line">
+
+          <img alt="Accessories Line" src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?q=80&w=1200&auto=format&fit=crop"/>
+
+          <div class="meta"><div class="chip">Accessories • Alloy</div></div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Lookbook -->
+
+  <section id="lookbook">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Lookbook</h2>
+
+        <p>Swipe through editorials & street style fits.</p>
+
+      </div>
+
+      <div class="lookbook">
+
+        <img class="look" alt="Look 01" src="https://images.unsplash.com/photo-1520975940172-4d77b3d90e9f?q=80&w=1200&auto=format&fit=crop"/>
+
+        <img class="look" alt="Look 02" src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop"/>
+
+        <img class="look" alt="Look 03" src="https://images.unsplash.com/photo-1503342394121-0f1a1f4a5c8a?q=80&w=1200&auto=format&fit=crop"/>
+
+        <img class="look" alt="Look 04" src="https://images.unsplash.com/photo-1520975437578-5f6e0d77f3f1?q=80&w=1200&auto=format&fit=crop"/>
+
+        <img class="look" alt="Look 05" src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1200&auto=format&fit=crop"/>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- About -->
+
+  <section id="about">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>About</h2>
+
+        <p>Philosophy, sustainability, and methods.</p>
+
+      </div>
+
+      <div class="list">
+
+        <div class="card">
+
+          <h3>Design Language</h3>
+
+          <p>Architectural tailoring, soft volume, precise drape. Inspired by coastal textures and night cityscapes.</p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Materials</h3>
+
+          <p>Recycled silk, TENCEL™ lyocell, organic cotton sateen, deadstock wools. Certified suppliers only.</p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Atelier</h3>
+
+          <p>Small-batch production in Chennai; made-to-measure couture orders by appointment.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Services -->
+
+  <section id="services">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Services</h2>
+
+        <p>What I offer</p>
+
+      </div>
+
+      <div class="list">
+
+        <div class="card">
+
+          <h3>Custom Couture</h3>
+
+          <p>Bridal & occasion wear with bespoke fittings and hand-finished details.</p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Styling</h3>
+
+          <p>Editorial, celebrity & event styling with cohesive visual direction.</p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Consulting</h3>
+
+          <p>Capsule development, sustainability roadmaps, brand identity for emerging labels.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Press / Testimonials -->
+
+  <section id="press">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Press & Testimonials</h2>
+
+        <p>Featured by publications and loved by clients.</p>
+
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <span class="tag">Vogue India</span>
+
+          <p>“Structured yet fluid — a distinct voice in sustainable couture.”</p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="tag">Client</span>
+
+          <p>“The fit was perfection; every stitch felt intentional.”</p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="tag">Elle</span>
+
+          <p>“A minimalist palette tempered with tactile detail.”</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Contact</h2>
+
+        <p>Bookings, commissions & studio visits</p>
+
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <form onsubmit="event.preventDefault(); alert('Thanks! I will get back to you shortly.');">
+
+            <div class="list" style="grid-template-columns:1fr 1fr;gap:12px">
+
+              <div><label for="name" class="tag" style="margin-bottom:6px;display:inline-block">Name</label>
+
+                <input id="name" name="name" placeholder="Your full name" required></div>
+
+              <div><label for="email" class="tag" style="margin-bottom:6px;display:inline-block">Email</label>
+
+                <input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+
+            </div>
+
+            <label for="service" class="tag" style="margin-top:4px">Service</label>
+
+            <select id="service" name="service">
+
+              <option>Custom Couture</option>
+
+              <option>Styling</option>
+
+              <option>Consulting</option>
+
+            </select>
+
+            <label for="message" class="tag" style="margin-top:4px">Message</label>
+
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your vision…" required></textarea>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+
+              <button class="btn" type="submit">Send Inquiry</button>
+
+              <a class="btn alt" href="resume.pdf" download>Download Résumé</a>
+
+            </div>
+
+          </form>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Studio</h3>
+
+          <p>Chennai, India • By appointment only</p>
+
+          <h3>Contact</h3>
+
+          <p><a href="mailto:hello@ariadevine.studio">hello@ariadevine.studio</a><br/>+91 90000 00000</p>
+
+          <h3>Social</h3>
+
+          <p><a href="#">Instagram</a> · <a href="#">Pinterest</a> · <a href="#">Behance</a></p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+
+      <div>© <span id="year"></span> Aria Devine — All rights reserved.</div>
+
+      <div>Made with ♥ • Sustainable fashion</div>
+
+    </div>
+
+  </footer>
+
+  <script>
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  </script>
+
+</body>
+
+</html>
+<!-- partial -->
+  
+</body>
+</html>
